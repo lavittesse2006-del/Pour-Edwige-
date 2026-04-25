@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pour Edwige ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background-color: #ffe6e6;
+      overflow: hidden;
+      margin: 0;
+      padding-top: 80px;
+    }
+
+    h1 {
+      color: #d6004c;
+    }
+
+    p {
+      font-size: 20px;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      background-color: #ff4d6d;
+      color: white;
+      border-radius: 10px;
+    }
+
+    .fall {
+      position: fixed;
+      top: -10px;
+      font-size: 22px;
+      animation: fall linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🎵 Musique -->
+  <audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+  </audio>
+
+  <h1>💌 Bonjour Edwige</h1>
+
+  <p>
+    Bonjour mon bb Edwige bon réveil.<br><br>
+    je t'aime ❤️
+  </p>
+
+  <button onclick="startLove()">
+    Clique ici 💖
+  </button>
+
+  <h2 id="final" style="display:none; color:red;">
+    ❤️ JE T’AIME EDWIGE ❤️
+  </h2>
+
+  <script>
+    function startLove() {
+      document.getElementById("music").play();
+      document.getElementById("final").style.display = "block";
+      alert("❤️ Je t’aime Edwige ❤️");
+    }
+
+    function createItem() {
+      const item = document.createElement("div");
+      item.classList.add("fall");
+
+      const symbols = ["❤️", "🌹"];
+      item.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+
+      item.style.left = Math.random() * 100 + "vw";
+      item.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+      document.body.appendChild(item);
+
+      setTimeout(() => item.remove(), 4000);
+    }
+
+    setInterval(createItem, 300);
+  </script>
+
+</body>
+</html>
